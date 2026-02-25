@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>게시글</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/board.css">
+</head>
+<body>
+
+  <!-- 로그인/로그아웃 버튼 -->
+  <button id="logoutBtn" class="logout-btn" style="display:none;">로그아웃</button>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">Portfolio</a>
+      <ul class="nav-menu">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="board.html" class="active">게시판</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="section" style="padding-top:140px; max-width:800px;">
+    <h2 id="postTitle"></h2>
+    <div id="postContent" class="post-content"></div>
+
+    <img id="postImage" style="max-width:100%; margin:20px 0; cursor:pointer;">
+    <p id="postDate" class="post-date"></p>
+
+    <h3 style="margin-top:40px;">댓글</h3>
+
+    <div class="comment-box">
+      <input id="commentName" placeholder="이름">
+      <textarea id="commentText" placeholder="댓글"></textarea>
+      <button id="addComment">등록</button>
+    </div>
+
+    <div id="commentList"></div>
+
+    <a href="board.html" style="display:inline-block; margin-top:30px; color:#6366F1;">
+      ← 목록으로
+    </a>
+  </div>
+
+  <script src="js/post.js"></script>
+</body>
+</html>

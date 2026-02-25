@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="개인 포트폴리오 - 프로젝트와 경험을 기록합니다">
+    <title>포트폴리오 | Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container"> 
+            <a href="#hero" class="nav-logo">Portfolio</a>
+            
+            
+     <!-- 로그인/로그아웃 버튼: 네비 바로 아래 -->
+     <div class="auth-buttons" style="text-align:right; padding:10px;">
+        <button id="loginBtn" class="login-btn">로그인</button>
+        <button id="logoutBtn" class="logout-btn" style="display:none;">로그아웃</button>
+    </div>
+
+              
+            <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero">홈</a></li>
+                <li><a href="#about1">인적사항</a></li>
+                <li><a href="#about">자기소개</a></li>
+                <li><a href="#projects">자세히</a></li>
+                <li><a href="#growth-intro">키워드</a></li>
+                <li><a href="#contact">연락처</a></li>
+                <li><a href="board.html">게시판</a></li>
+ 
+            </ul>
+        </div>
+    </nav>
+
+<!-- hero 섹션 전체 교체 -->
+<section id="hero" class="hero">
+    <!-- 타노스 캐릭터 (z-index: 3 배경) -->
+    <div class="hero-character">
+        <img src="img/thanos-character.png" alt="타노스 캐릭터" class="character-img">
+    </div>
+    
+    <!-- 프로필 사진 (누끼 투명, z-index: 12) -->
+    <div class="hero-profile">
+        <img src="img/profile.jpg" alt="프로필 사진">
+    </div>
+    
+    <!-- 콘텐츠 (z-index: 12) -->
+    <div class="hero-content">
+        <p class="hero-greeting">안녕하세요,</p>
+        <h1 class="hero-title">타노스입니다<span class="highlight"></span></h1>
+        <p class="hero-subtitle"><strong>고객님의 과거를 역사로 기록하고 꿈꾸는 미래를 현실로 만들어 나가는 세무인이 되겠습니다.</p></strong>
+        <p class="hero-subtitle">I turn what you’ve been through into records and help shape what comes next.</p>
+        <!-- 버튼 (z-index: 20 최상단 클릭 보장) -->
+        <a href="#projects" class="btn btn-primary">읽어보기</a>
+    </div>
+    
+    <!-- 스크롤 (z-index: 12) -->
+    <div class="hero-scroll">
+        <span>스크롤</span>
+        <div class="scroll-indicator"></div>
+    </div>
+</section>
+
+            
+
+    <!-- 소개 섹션 -->
+    <section id="about1"class="section about1">
+        <div class="container">
+            
+            <div class="about1-content"></div>
+                <div class="about1-text">
+                    <section id="profile" class="section profile">
+                        <div class="container">
+                          <h2 class="section-title">기본 인적사항</h2>
+                      
+                          <div class="profile-card">
+                            <div class="profile-row">
+                              <span class="label">이름</span>
+                              <span class="value">황승빈</span>
+                            </div>
+                            <div class="profile-row">
+                              <span class="label">생년월일</span>
+                              <span class="value">2002.08.28</span>
+                            </div>
+                            <div class="profile-row">
+                              <span class="label">학교</span>
+                              <span class="value">한남대학교</span>
+                            </div>
+                            <div class="profile-row">
+                              <span class="label">전공</span>
+                              <span class="value">회계학과</span>
+                            </div>
+                            <div class="profile-row">
+                              <span class="label">학년</span>
+                              <span class="value">4학년</span>
+                            </div>
+                            <div class="profile-row">
+                              <span class="label">희망 직무</span>
+                              <span class="value">세무·회계 사무직</span>
+                            </div>
+                           
+                            </div>
+                          </div>
+                        </div>
+                      </section>
+                      
+    <section id="about"class="section about">
+        <div class="container">
+            <h2 class="section-title">자기소개</h2>
+            <div class="about-content">
+                <div class="about-card">
+                <div class="about-text">
+                    <p>안녕하세요 타노스입니다.
+                         저는 현재 대전에 거주하고 있는 한남대학교 회계학과 학생입니다.</p>  저는 평소 해외 축구 시청, 음악 감상, 운동을 즐기며, 
+                         최근에는 주식과 뉴스에  관심을 갖고 있습니다.</p> 현재는 방학 기간 동안 세무법인 청년들에서 약 2개월간 인턴으로 근무하고 있으며,
+                          세무 및 기장 보조 업무를 수행하고 있습니다.</p> <strong>제 좌우명은 도망치는 곳에 낙원은 없다 라는 문장입니다.</p> 
+                          힘들다고 도망치기만 해서는 아무것도 얻을 수  없다라는 말이 정말 우리 삶과 비슷한거 같습니다.</p>
+                        그렇기에 힘듬 속에서도 행복을 찾고 작은 행복과 경험 하나도 소중히 여기며 꾸준히 발전하는 사람이 되고 싶습니다.</p></strong>
+                    
+
+                </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PHOTO GALLERY ===== -->
+<section id="photo-gallery" class="section">
+    <h2 class="section-title">추억 & 경험 </h2>
+  
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="img/photo1.jpg" data-description="사진의 제목은 유일한 할아버지와의 사진입니다. <br>제가 5살때 할아버지가 돌아가셔서 기억이 많이 없는데 제가 장손이고 첫 아들이라 많이 아껴주시고 저를 귀여워해주셨습니다." data-pos="center 100%">
+        <p>유일한 할아버지와의 사진</p>
+      </div>
+      <div class="gallery-item">
+        <img src="img/photo2.jpg" data-description="사진의 제목은 입대 한 날 입니다. <br>2021년 2월 14일 발렌타인데이에 입대를 하였고 코로나로 인해 마스크를 착용하고 입대를 하였습니다.
+        머리를 밀때는 세상이 무너질꺼 같았지만 입대 당일은 생각보다 덤덤히 입대하였고 눈물을 흘리시는 어머니와 몰래 눈물을 닦으시는 아버지를 보고 조금 마음이 슬퍼졌던 그런 날이였습니다." data-pos="center 100%">
+        <p>입대 한 날</p>
+      </div>
+      <div class="gallery-item">
+        <img src="img/photo3.jpg" data-description="사진의 제목은 윗 제목과 상반된 전역 한 날 입니다. <br>2023년 10월 13일 짧다면 짧고 길다면 긴 1년8개월의 군생활을 끝마치고 전역하였습니다.
+       절대 다가오지 않을 것 같던 전역 날이 다가왔고 군인 신분으로써 많은 것을 배우고 느끼며 생각이 많이 달라졌고 힘들고 안 좋던 기억들도 전부 미화되어 하나의 추억으로 자리잡았으며 
+        조금은 더 성숙한 그리고 책임감 있는 어른이라는 단어에 한발짝 더 다가갈 수 있었고 성장할 수 있던 시간이였습니다. " data-pos="center 40%">
+        <p>전역 한 날</p>
+      </div>
+  
+      <div class="gallery-item">
+        <img src="img/photo4.jpg" data-description="사진의 제목은 친구들과 첫 해외여행입니다. <br>코로나로 인해 고등학교를 졸업하고 여행을 가지 못해 전역을 하고 대학교에 복학하기 전 친구와 2024년 2월 첫 해외여행을 떠났습니다.
+        목적지는 일본 후쿠오카였고 첫 해외여행이라 아무것도 모르고 소통도 어려웠지만 함께 머리를 맞대고 번역기를 사용하여 소통하며 그런 어려움 마저 추억으로 남았고 그 나라의 문화에 대해서도 많이 알게 되었습니다.
+        둘 다 너무 즐거웠기에 매년 겨울 같이 여행을 떠나자 약속 하였고 서로 회비를 모으며 매년 여행을 함께하고 있습니다." data-pos="center 35%">
+        <p>친구들과 첫 해외여행</p>
+      </div>
+      <div class="gallery-item">
+        <img src="img/photo5.jpg" data-description="사진의 제목은 첫 자취입니다. <br>2024년 2월 일본 여행을 끝나고 대학교 복학을 위해 자취를 시작하였습니다. 짐이 많아 아버지가 이사를 도와주셨습니다.
+        처음에는 마냥 행복할 것이라고 생각하였는데. 막상 이사가 끝나고 아프지말고, 밥 잘 챙겨먹고, 잘 지내고 힘들면 집으로 오라는 당부의 말씀을 하시며 조금은 쓸쓸히 현관문을 열고 나가시는 아버지를 보니  조금은 마음이 안 좋고 앞으로 어떻게 지내야 할지 막막하고 두려우며 그 동안 잘 챙겨주신 부모님께 너무 감사한 기분이 들었던 그런 하루였습니다." data-pos="center 88%">
+        <p>첫 자취 </p>
+      </div>
+      <div class="gallery-item">
+        <img src="img/photo6.jpg" data-description="사진의 제목은 끝 그리고 새로운 시작입니다. <br>2021년 1월 3년간의 고등학교 생활을 마치고 졸업을 하였습니다. 
+        이제 미성년자가 아닌 성년으로 신분이 바뀌는 시기가 되었고 모든 일에 대한 책임은 앞으로 제가 짊어져야 한다는 생각이 들어 책임감을 심을 수 있었던 해였으며 성인이 되었고 이제는 다른 지역에서 처음 마주하는 사람들과 또 다른 새로운 인연을 만들어 나가야 한다는 생각에 조금은 걱정이 되기도 했지만 평소처럼만 하고 열심히 살면 될 것이라는 생각을 하고 열심히 살기 위한 마음을 다잡았던 해였습니다." data-pos="center 10%">
+        <p>끝 그리고 새로운 시작</p>
+      </div>
+  
+      <div class="gallery-item">
+        <img src="img/photo7.jpg" data-description="사진의 제목은 대학교 스터디그룹 평가전 1등입니다. 
+        2025년이 끝나고 2026년 1월 한달동안 학교에서 진행된 스터디그룹 평가 공모전입니다. 
+        팀별로 함께 하고싶은 공부를 하며 지도교수님을 선정하고 매주 2개의 보고서를 작성하며 교수님과 면담을 진행하고 최종 발표 ppt와 영상까지 만들어 평가 받아 점수를 합산하여 장학금을 주는 방식이였습니다.
+        인턴을 병행하며 매일 퇴근 후 집에 돌아가 시간을 내어 조금씩 공부를 하였고 주말에는 팀원들을 만나 공부를 하고 교수님과 면담을 진행하기도 하였습니다. 
+        ppt와 발표 영상을 위해 주말에 학교 취업실을 빌려 저녁 11시까지 영상을 만들기도 하였으며 피곤하고 힘들어 그만두고 싶을때도 많았지만 한달만 해보자 라는 생각으로 다 같이 버텼던 것 같습니다. 
+        그 후 2월 13일 결과가 발표 되었고 20개의 팀중 5개의 1등 팀을 발표 하였는데 저희 팀이 1등이 되어 장학금을 지급받고 나눠 갖는 결과를 만들어냈습니다. 
+        첫 대학교에서 진행했던 공모전이기에 더 뜻깊고 뿌듯했던 2026년 1월 스터디그룹 평가 공모전이였습니다." data-pos="center 40%">
+        <p>대학교 스터디그룹 평가전 1등</p>
+      </div>
+      <div class="gallery-item">
+        <img src="img/photo8.jpg" data-description="사진의 제목은 대학교 첫 mt입니다. <br>코로나로 인해 1학년때 비대면으로 1년을 보냈고 2024년 복학 후 2학년 처음으로 대학교 mt를 가게 되었습니다. <br>그곳에서 장기자랑도 하고 게임도 진행하고 술도 마시며 선배 후배들과 친해질 수 있었기에 뜻 깊었던 첫 행사였던 것 같습니다." data-pos="center 30%">
+        <p>대학교 첫 mt</p>
+      </div>
+      <div class="gallery-item">
+        <img src="img/photo9.jpg" data-description="사진의 제목은 친구들과 전역 후 첫 사진입니다. <br>전역하기 전까지 다들 휴가도 잘 맞지 않이 거의 보지 못하였는데 다 같이 전역 후 처음으로 친구들과 단체 사진을 찍으로 군복을 입고 전역 기념사진을 찍으러 갔습니다. <br>다들 모두 다른 부대를 나왔고 사진을 찍고 군대 이야기를 하며 또 하나의 추억이 생긴 것 같아 즐거웠던 하루였습니다. <br>p.s. 지금도 지갑에 넣고 다니는 사진입니다." data-pos="center 10%">
+        <p>친구들과 전역 후 첫 사진 </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- 사진 확대 모달 -->
+  <div id="photoModal" class="photo-modal">
+    <span class="photo-close">&times;</span>
+    <div class="photo-nav photo-prev">&#10094;</div>
+<div class="photo-nav photo-next">&#10095;</div>
+
+    <img id="photoModalImg">
+    <p id="photoModalText"></p>
+  </div>
+  
+
+    <!-- 프로젝트 섹션 -->
+    <section id="projects" class="section projects">
+        <div class="container">
+            <h2 class="section-title">자세히</h2>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-image">
+                        <p> <div class="project-placeholder">성격의 장단점 및 마음가짐</div></p>
+                    </div>
+                    <div class="project-info">
+                    
+                        <p>저는 사람들과 대화하는 것을 좋아하고, 밝게 웃으며 낯을 가리지 않는 편입니다.</p> 
+                        <p> 또한 새로운 일을 맡으면 궁금한 점을 그냥 넘기기보다 끝까지 이해하고 싶어 질문도 많이 하는 편입니다. </p>
+                        <p> 그렇기에 처음에는 느려 보일 수 있지만, 사수에게 배우고 스스로 찾아보며 차근차근 익혀 왔습니다.</p>
+                        <strong> <p> 또한 어려운 상황에서도 스트레스에 머무르기보다 그 안에서 배울 점을 찾으려 노력합니다.</p></strong>
+                        <strong> <p>   저는 모르는 것을 알아가는 과정과, 그 경험을 다른 사람과 나누는 순간에서 가장 큰 보람을 느낍니다.</p></strong>
+                        
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-image">
+                        <p><div class="project-placeholder">학과 및 인턴 지원동기</div> </p>
+                    </div>
+                    <div class="project-info">
+                        
+                        <p> 저는 17살 부터 고깃집, 식자재마트, 술집 등에서 인턴 전까지 꾸준히 아르바이트를 하였고, 
+                            일을 하며 손님의 니즈를 파악하는 법, 무리한 요구에 대응하는 방법, 최소한의 노력으로 최대 성과를 내는 방법을 고민했고,
+                             그 결과 3개월 만에 다른 알바생보다 약 1.5배 높은 시급을 받으며 인정받았습니다.</p>
+                             <p> 또한 새로운 알바생을 교육하고 도와줄 때 큰 보람을 느끼며 일에 흥미를 갖게 되었습니다. </p>                      
+                             <strong>  <p> 이러한 성향은 전공 선택에도 영향을 주었습니다. 경영학과와 회계학과 중 고민했지만, 한 분야를 깊이 있게 공부해 전문성을 갖추고 싶었고, 
+                            기록·관리·계획을 중요하게 여기는 성격이 회계학과와 잘 맞는다고 판단해 회계학과를 선택했습니다.  </p>                          
+                            <p>인턴 지원 역시 같은 이유였습니다. 지역에 상관없이 주어진 기회를 놓치지 않고, 최선을 다해 도전하고 싶어 지원하게 되었습니다.</p></strong>
+                        </p>
+                       
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-image">
+                        <p> <div class="project-placeholder">느낀점</div></p>
+                    </div>
+                    <div class="project-info">
+                        
+                        <p>처음으로 인턴을 시작한 지 한 달이 조금 넘었습니다. </p><p>
+                            <strong> 왕복 두 시간이 넘는 통학과 낯선 환경에 대한 걱정으로, 새벽에 일어날 수 있을지, 함께 일하는 분들은 어떤 분들일지 많은 걱정을 안고 출근을 하였습니다.</p></strong>
+                            처음에는 여러 개의 알람을 맞출 만큼 긴장했지만, 시간이 지나며 자연스럽게 적응할 수 있었습니다.</p>
+                           1~2주가 지나자 새벽 기상에도 익숙해졌고, 함께 일하는 분들의 배려 덕분에 인턴 생활에 빠르게 적응할 수 있었습니다. </p>
+                           바쁜 일정 속에서 해내는 저를 보고 성취감을 느낄 수 있던 뜻깊은 한달이었습니다.</p>
+                           세무법인 청년들에서 1개월 이상 근무하며, 3년간 배운 회계가 실무에서 어떻게 활용되는지, 문제가 발생했을 때 어떤 방식으로 해결하는지를 직접 경험할 수 있었습니다. </p>
+                           <strong>  아르바이트와는 다른 ‘진짜 사회’를 가까이에서 보며, 일에 대한 책임감과 태도의 중요성도 깨닫게 되었습니다.</p>
+                            짧은 기간이었지만 매일 장거리 통근을 이어가는 직장인분들을 보며 존경심을 느꼈고, 작은 어려움에도 쉽게 지치지 말자는 다짐을 하게 되었습니다.</p></strong>
+                             남은 인턴 기간 동안 더 많은 것을 배우고 흡수하여, 미래의 저에게 도움이 되는 경험으로 만들고자 합니다. </p>
+                        
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="growth-intro" class="section growth">
+        <h2 class="section-title">자격·학습 현황 및 핵심 역량 키워드</h2>
+      
+        <p class="growth-intro">
+          현재 실무 이해를 바탕으로 회계·세무 분야의 전문성을 높이기 위해
+          자격증 취득과 자기계발을 꾸준히 이어가고 있습니다. </p>
+          단순한 스펙뿐 아니라, 실제 업무에 바로 활용할 수 있는 역량을 목표로 노력중입니다.
+        </p>
+      
+        <div class="growth-grid">
+      
+          <!-- 자격증 -->
+          <div class="growth-card">
+            <h3>자격증 학습 중</h3>
+            <ul>
+             <li>한국사 심화1급 <span>(학습 중)</span></li>
+              <li>컴퓨터활용능력 1급 <span>(취득계획)</span></li>
+              <li>전산세무 2급 <span>(취득계획)</span></li>
+              <li>TOEIC <span>(학습 중)</span></li>
+              
+            </ul>
+          </div>
+    <!-- 키워드 -->
+<div class="growth-card keyword-card">
+  <h3>타노스 키워드</h3>
+
+  <div class="keyword-group">
+    <h4>[핵심 역량]</h4>
+    <p>✔ 성실함 • 책임감 • 디테일</p>
+  </div>
+
+  <div class="keyword-group">
+    <h4>[학습 / 성장]</h4>
+    <p>✔ 호기심 • 빠른 적응력 • 감사함</p>
+  </div>
+
+  <div class="keyword-group">
+    <h4>[커뮤니케이션]</h4>
+    <p>✔ 팀 소통 • 이해 기반 설명 능력</p>
+  </div>
+</div>
+
+      
+
+    <!-- 연락처 섹션 -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2 class="section-title">연락처 및 전하고 싶은 말</h2>
+            <div class="about-card">
+            <div class="contact-content">
+                <p>함께 고민하고 성장하는 파트너로서 여러분의 미래에 반드시 필요한, 필연적인 존재가 되겠습니다.</p>
+                    <p> 궁금하신게 있으시다면 언제든 연락주세요.감사합니다.</p>
+                    
+                    <p>Thinking and growing with you,
+                        I will be an inevitable person in your future.</p>
+                    <p>If you have any questions, feel free to contact me anytime. Thank you.</p>
+                <div class="contact-links">
+                    <a href="tel:01012345678" class="contact-link">010-4574-6318</a>
+                    <a href="mailto:your@email.com" class="contact-link">hsbin0828@naver.com</a>
+                    <a href="https://instagram.com/bizztax" target="_blank" rel="noopener" class="contact-link">instagram</a>
+                    <a href="https://pf.kakao.com/_NKDhK" target="_blank" rel="noopener" class="contact-link">kakaotalk</a>
+
+                </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <button class="btn btn-primary" onclick="downloadPDF()">이력서 PDF 저장</button>
+
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <p>&copy; 2026 Portfolio. All rights reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <div id="loginModal" class="login-modal">
+        <div class="login-box">
+          <h2>접속 모드 선택</h2>
+      
+          <input type="text" id="adminId" placeholder="아이디">
+          <input type="password" id="adminPw" placeholder="비밀번호">
+      
+          <button onclick="loginAdmin()">관리자 모드</button>
+          <button onclick="loginUser()" class="user-btn">사용자 모드로 접속</button>
+        </div>
+      </div>
+      
+      <script src="js/auth.js"></script>
+      
+</body>
+</html>

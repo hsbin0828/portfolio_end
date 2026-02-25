@@ -1,0 +1,1121 @@
+/* ===== 변수 및 초기화 ===== */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+
+.section-title,
+.hero-title,
+.nav-logo {
+    font-family: 'Playfair Display', serif;
+}
+
+:root {
+    --color-bg: #FFFFFF; /* 노션 느낌 화이트 배경 */
+    --color-bg-card: #F5F5F5; /* 카드/섹션 배경 연그레이 */
+    --color-text: #111111; /* 메인 글자 다크 그레이 */
+    --color-text-muted: #666666; /* 보조 텍스트 연그레이 */
+    --color-accent: #6365F1; /* 블루 강조 */
+    --color-accent-hover: #818cf8; /* 강조 호버 블루 */
+    --color-border: #E0E0E0; /* 연한 경계선 */
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== 네비게이션 ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    width: 100%;
+    z-index: 1000;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    transition: var(--transition);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text);
+    transition: var(--transition);
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--color-accent);
+}
+
+/* ===== 히어로 / 프로필 사진 ===== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+}
+
+.hero-profile {
+    position: absolute;
+    top: 100px;
+    left: 2px;
+    width: 200px;
+    height: 250px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #333;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.hero-profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-greeting {
+    font-size: 2rem;
+    color: var(--color-accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--color-text-muted);
+    margin-bottom: 2rem;
+}
+
+/* ===== 스크롤 모션 (읽어보기) ===== */
+.hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
+.scroll-indicator {
+    width: 24px;
+    height: 40px;
+    border: 2px solid var(--color-text-muted);
+    border-radius: 12px;
+    position: relative;
+}
+
+.scroll-indicator::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 8px;
+    background: var(--color-accent);
+    border-radius: 2px;
+    animation: scrollBounce 2s infinite;
+}
+
+@keyframes scrollBounce {
+    0%, 100% { top: 8px; opacity: 1; }
+    50% { top: 20px; opacity: 0.5; }
+}
+
+/* ===== 섹션 공통 ===== */
+.section {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    text-align: center;
+    color: var(--color-text);
+}
+
+/* ===== 카드 스타일 통일 ===== */
+.profile-card,
+.project-card,
+.growth-card,
+.contact-card {
+    background: var(--color-bg-card);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--color-border);
+}
+
+/* ===== 키워드 세션 ===== */
+.keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.keyword-list li {
+    padding: 0.4rem 0.8rem;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: rgba(99, 101, 241, 0.1);
+    color: var(--color-accent);
+    border: 1px solid rgba(99, 101, 241, 0.2);
+}
+
+/* ===== 버튼 ===== */
+.btn {
+    display: inline-block;
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--color-accent);
+    color: #FFFFFF;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: var(--color-accent-hover);
+}
+
+/* ===== 텍스트 색상 ===== */
+.profile-row .label,
+.skill-name,
+.stat-label,
+.contact-text,
+.message-content p,
+.project-info p {
+    color: var(--color-text);
+}
+
+.value,
+.stat-number,
+.project-info h3,
+.growth-card h3,
+.keyword-list li {
+    color: var(--color-text);
+}
+
+.stat-number,
+.keyword-list li {
+    color: var(--color-accent);
+}
+
+/* ===== 스킬 바 ===== */
+.skill-bar {
+    background: #E0E0E0;
+}
+
+.skill-progress {
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover));
+}
+
+/* ===== 연락처 카드 추가 ===== */
+.contact-card {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* ===== 푸터 ===== */
+.footer {
+    border-top: 1px solid var(--color-border);
+}
+
+.footer p {
+    color: var(--color-text-muted);
+}
+
+/* ===== 자기소개 섹션 카드 ===== */
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+}
+
+.about-card {
+    background: var(--color-bg-card);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--color-border);
+}
+
+/* 글자 색상 */
+.about-text p {
+    color: var(--color-text);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* ===== 연락처 및 전하고 싶은 말 세션 카드 ===== */
+.contact-card {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 2rem;
+    text-align: center;
+    background: var(--color-bg-card);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--color-border);
+}
+
+/* 카드 내부 텍스트 */
+.contact-card h3,
+.contact-card .contact-subtitle {
+    color: var(--color-text);
+    margin-bottom: 1rem;
+}
+
+.contact-card p,
+.contact-card .message-content p {
+    color: var(--color-text);
+    line-height: 1.7;
+}
+/* ===== 이력서 / 저장 카드 ===== */
+.profile-card {
+    background: var(--color-bg-card); /* 연그레이 카드 배경 */
+    border: 1px solid var(--color-border); /* 연한 테두리 */
+    border-radius: 12px; /* 모서리 둥글게 */
+    padding: 2rem; /* 안쪽 여백 넉넉히 */
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08); /* 은은한 그림자 */
+    color: var(--color-text); /* 글자 다크 그레이 */
+}
+/* ===== 연락처 섹션 ===== */
+.contact {
+    text-align: center;
+}
+
+.contact-text {
+    color: var(--color-text);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.contact-links {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+/* 링크 카드 스타일 */
+.contact-link {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: none; /* 링크 밑줄 제거 */
+    transition: var(--transition);
+}
+
+.contact-link:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+/* ===== 전하고 싶은 말 카드 ===== */
+.contact-subtitle {
+    margin-top: 1.25rem;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.message-content {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.message-content p {
+    color: var(--color-text-);
+    font-size: 1.1rem;
+    line-height: 1.9;
+    margin: 0;
+}
+/* ===== 로그인 모달 ===== */
+.login-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+  
+  .login-box {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  }
+  
+  .login-box h2 {
+    margin-bottom: 1rem;
+  }
+  
+  .login-box input {
+    width: 100%;
+    padding: 0.7rem;
+    margin-bottom: 0.6rem;
+  }
+  
+  .login-box button {
+    width: 100%;
+    padding: 0.7rem;
+    margin-top: 0.5rem;
+    cursor: pointer;
+  }
+  
+  .user-btn {
+    background: #eee;
+  }
+.login-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(2,6,23,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+  
+  .login-box {
+    background: #020617;
+    border-radius: 20px;
+    width: 320px;
+    padding: 30px 26px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    text-align: center;
+    animation: fadeIn .4s ease;
+  }
+  
+  .login-box h2 {
+    color: #fff;
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+  }
+  
+  .login-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #1e293b;
+    color: #fff;
+  }
+  
+  .login-box button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  
+  .login-box button:first-of-type {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: hsl(0, 0%, 0%);
+  }
+  
+  .login-box .user-btn {
+    background: #1e293b;
+    color: #fff;
+  }
+  
+  .login-box button:hover {
+    transform: scale(1.03);
+  }
+  
+  @keyframes fadeIn {
+    from {opacity:0; transform: scale(0.9);}
+    to {opacity:1; transform: scale(1);}
+  }
+  .login-box {
+    background: #020617;
+  }
+  
+  .login-box input {
+    background: #0f172a;
+  }
+  
+  .login-box .user-btn {
+    background: #0f172a;
+  }
+  
+/* ===== 로그인/로그아웃 버튼 ===== */
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto; /* 네비 오른쪽 정렬 */
+}
+
+.auth-buttons button {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-card);
+    color: var(--color-text);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.auth-buttons button:hover {
+    background: var(--color-accent);
+    color: #fff;
+    border-color: var(--color-accent);
+}
+
+/* ===== 문단 강제 줄바꿈 ===== */
+.about-text p,
+.project-info p,
+.message-content p,
+.contact-card p {
+    margin: 0 0 1.2rem 0 !important;
+    display: block;
+}
+/* 🆕 타노스 캐릭터 중앙 상단 배치 (수정 완료 버전) */
+.hero-character {
+    position: absolute;
+    top: 01px;        /* 네비게이션 높이 + 여백 (사용자 지정) */
+    left: 70%;
+    transform: translateX(-50%);
+    z-index: 20;
+    width: 900px;      /* 사용자 지정: 매우 큰 사이즈 */
+    height: 700px;     /* 사용자 지정: 매우 큰 사이즈 */
+      z-index: 5;  /* 배경처럼 깔림 */
+    background: transparent;  /* 배경 투명 */
+}
+
+.character-img {
+    width: 180%;
+    height: 60%;
+    object-fit: cover;       /* 이미지 비율 유지하며 꽉 채움 */
+    border-radius: 20px;
+    box-shadow: 0 15px 40px #fffdfd;
+    border: 4px solid #fff;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* 떠다니는 애니메이션 */
+@keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0px); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+/* 📱 모바일 반응형 (900x700 → 70x70으로 급격 축소) */
+@media (max-width: 768px) {
+    .hero-character {
+        width: 70px;
+        height: 70px;
+        top: 80px;
+    }
+}
+
+/* 💻 태블릿 반응형 (추가: 중간 사이즈) */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .hero-character {
+        width: 400px;
+        height: 310px;  /* 900:700 비율 유지 */
+        top: 120px;
+    }
+}
+
+/* ===== 🎯 최종 문제 해결 패치 ===== */
+:root {
+    --thanos-z:03;  /* 타노스 배경 */
+    --content-z: 12; /* 콘텐츠 */
+    --button-z: 20;  /* 버튼 최상단 */
+}
+
+/* 1. 누끼 배경 완전 투명화 */
+.hero-profile {
+    background: transparent !important;
+    border: 3px solid #ffffffe6 !important;
+}
+
+/* 2. 타노스 z-index 정리 (중복 제거) */
+.hero-character {
+    z-index: var(--thanos-z) !important;
+}
+
+/* 3. 콘텐츠들 위로 (타노스 위) */
+.hero-content,
+.hero-greeting,
+.hero-title,
+.hero-subtitle,
+.hero-profile,
+.hero-scroll {
+    position: relative;
+    z-index: var(--content-z);
+}
+
+/* 4. 버튼 클릭 완벽 복구 */
+.btn {
+    position: relative !important;
+    z-index: var(--button-z) !important;
+    pointer-events: auto !important;
+}
+
+/* 5. 네비 최상단 고정 */
+.navbar { z-index: 1000 !important; }
+
+/* 6. 누끼 이미지 최적화 */
+.character-img,
+.hero-profile img {
+    object-fit: contain;
+    background: transparent !important;
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+    .hero-character { z-index: var(--thanos-z) !important; }
+    .btn { z-index: 30 !important; }
+}
+/* 🚨 프로필 사진 왼쪽 원래 위치로 고정 */
+.hero-profile {
+    position: absolute !important;
+    left: 2px !important;     /* 원래 왼쪽 위치 */
+    top: 100px !important;    /* 원래 상단 위치 */
+    transform: none !important; /* 중앙 이동 방지 */
+    z-index: 12 !important;
+}
+/* 🚀 스크롤 화살표 정확히 화면 중앙 하단 */
+.hero-scroll {
+    position: absolute !important;
+    bottom: 90px !important;       /* 하단 20px */
+    left: 50% !important;          /* 수평 중앙 */
+    transform: translateX(-50%) !important; /* 정확히 중앙 */
+    z-index: 15 !important;        /* 콘텐츠 위 */
+}
+/* ===== PHOTO GALLERY ===== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+  }
+  
+  .gallery-item img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: center top; /* 기본값 */
+  }
+  
+  
+  
+  .gallery-item img:hover {
+    transform: scale(1.05);
+  }
+  
+  .gallery-item p {
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: 6px;
+    color: #94a3b8;
+  }
+  
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  
+  .gallery-item p {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    margin: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.75));
+    color: #fff;
+    font-size: 0.9rem;
+    text-align: center;
+  
+    opacity: 0;
+    transform: translateY(10px);
+    transition: 0.3s ease;
+  }
+  
+  .gallery-item:hover p {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .gallery-item img {
+    transition: 0.3s ease;
+  }
+  
+  .gallery-item:hover img {
+    transform: scale(1.08);
+  }
+  
+  /* 모달 */
+  .photo-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  
+  .photo-modal img {
+    max-width: 80%;
+    max-height: 60%;
+    border-radius: 12px;
+  }
+  
+  .photo-modal p {
+    color: #fff;
+    margin-top: 15px;
+    font-size: 1.1rem;
+  }
+  
+  .photo-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+  }
+  #photoModalText {
+    margin-top: 25px;
+    max-width: 700px;
+    text-align: center;
+    color: #f1f5f9;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    letter-spacing: 0.3px;
+    white-space: pre-line;
+  }
+  #photoModalText {
+    text-align: left;
+    text-indent: 0;
+  }
+  .photo-modal {
+    overflow-y: auto;
+    padding: 40px 20px;
+  }
+  .photo-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 50px;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+    padding: 10px 20px;
+  }
+  
+  .photo-prev {
+    left: 30px;
+  }
+  
+  .photo-next {
+    right: 30px;
+  }
+  
+  .photo-nav:hover {
+    opacity: 0.7;
+  }
+  .keyword-card {
+    padding: 2.5rem;
+  }
+  
+  .keyword-group {
+    margin-top: 1.8rem;
+  }
+  
+  .keyword-group h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.5px;
+  }
+  
+  .keyword-group p {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.6;
+  }
+    /* ================================= */
+/* 🔥 최종 모바일 완성 패치 🔥 */
+/* ================================= */
+
+@media (max-width: 768px) {
+
+    /* 가로 스크롤 완전 차단 */
+    html, body {
+        overflow-x: hidden !important;
+    }
+
+    /* ================= NAV ================= */
+
+    .navbar {
+        height: auto;
+        padding: 1rem;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+        text-align: center;
+    }
+
+    .auth-buttons {
+        margin: 0;
+        justify-content: center;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero {
+        padding-top: 140px;
+        min-height: auto;
+    }
+
+    /* 🔥 타노스 캐릭터 모바일 정리 */
+    .hero-character {
+        position: relative !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 180px !important;
+        height: auto !important;
+        top: 0 !important;
+        margin-bottom: 20px;
+    }
+
+    .character-img {
+        width: 100% !important;
+        height: auto !important;
+        animation: none; /* 모바일에서는 애니메이션 제거 (버벅임 방지) */
+    }
+
+    /* 🔥 프로필 사진 중앙 정렬 */
+    .hero-profile {
+        position: relative !important;
+        left: 50% !important;
+        top: 0 !important;
+        transform: translateX(-50%) !important;
+        width: 160px !important;
+        height: 200px !important;
+        margin-bottom: 20px;
+    }
+
+    /* 텍스트 */
+    .hero-title {
+        font-size: 28px;
+    }
+
+    .hero-subtitle {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* 스크롤 표시 제거 (공간 낭비 방지) */
+    .hero-scroll {
+        display: none;
+    }
+
+    /* ================= ABOUT ================= */
+
+    .about-content {
+        grid-template-columns: 1fr !important;
+    }
+
+    .about-card {
+        padding: 1.5rem;
+    }
+
+    /* ================= PROFILE CARD ================= */
+
+    .profile-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* ================= GALLERY ================= */
+
+    .gallery-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+
+    .gallery-item img {
+        height: auto !important;
+    }
+
+    .gallery-item p {
+        opacity: 1 !important; /* hover 없으니까 항상 표시 */
+        transform: none !important;
+        position: relative;
+        background: rgba(0,0,0,0.6);
+    }
+
+    /* ================= PROJECT ================= */
+
+    .projects-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .project-card {
+        padding: 1.5rem;
+    }
+
+    /* ================= GROWTH ================= */
+
+    .growth-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* ================= CONTACT ================= */
+
+    .contact-links {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .contact-link {
+        width: 100%;
+    }
+
+    /* ================= MODAL ================= */
+
+    .photo-modal img {
+        max-width: 95%;
+        max-height: 60%;
+    }
+
+    .photo-nav {
+        font-size: 35px;
+    }
+
+}
+/* ============================= */
+/* 🔥 모바일 네비 & 히어로 수정 */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+    /* ===== 네비 높이 문제 해결 ===== */
+
+    .navbar {
+        position: relative !important;
+        height: auto !important;
+    }
+
+    .nav-menu {
+        position: relative !important;
+        height: auto !important;
+        background: transparent !important;
+        padding: 0 !important;
+    }
+
+    /* 혹시 fixed 되어 있다면 제거 */
+    .nav-container {
+        height: auto !important;
+    }
+
+    /* ===== HERO 이미지 안보임 해결 ===== */
+
+    .hero {
+        position: relative;
+        overflow: visible !important;
+    }
+
+    .hero-character {
+        position: relative !important;
+        width: 180px !important;
+        height: auto !important;
+        margin: 0 auto 20px;
+        display: block !important;
+        z-index: 1;
+    }
+
+    .character-img {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .hero-profile {
+        position: relative !important;
+        left: 0 !important;
+        transform: none !important;
+        margin: 0 auto 20px;
+        display: block;
+    }
+
+}
+/* ============================= */
+/* 🔥 모바일에서도 PC 느낌 유지 */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        position: relative;
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .hero-character {
+        position: absolute !important;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.8);
+        width: 320px !important;
+        height: auto !important;
+        z-index: 1;
+        opacity: 0.9;
+    }
+
+    .character-img {
+        width: 100% !important;
+        height: auto !important;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    /* 텍스트를 위로 올려서 겹치게 */
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+    }
+
+    .hero-profile {
+        position: relative !important;
+        left: 0 !important;
+        transform: none !important;
+        margin: 0 auto 20px;
+    }
+
+}
+.post-content {
+    white-space: pre-line;
+}

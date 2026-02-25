@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>게시판 | Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/board.css">
+</head>
+<body>
+
+  <!-- 로그인/로그아웃 버튼 -->
+   <!-- 상단 네비 바로 아래 또는 body 최상단 -->
+<button id="loginBtn" class="login-btn">로그인</button>
+<button id="logoutBtn" class="logout-btn" style="display:none;">로그아웃</button>
+
+  <button id="logoutBtn" class="logout-btn" style="display:none;">로그아웃</button>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">Portfolio</a>
+      <ul class="nav-menu">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="board.html" class="active">게시판</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="board" class="section">
+    <h2 class="section-title">포트폴리오 게시판</h2>
+    <p class="board-intro">
+      <strong> 첫 인턴으로서 실무 속에서 배우는 과정을 하나씩 기록하고 있습니다.
+        작은 경험도 놓치지 않고 정리하며, 조금씩 성장해나가고 있습니다</strong>
+    </p>
+    
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="검색어를 입력하세요...">
+    </div>
+      
+    <form id="postForm">
+      <input type="text" id="postTitle" placeholder="제목" required>
+      <textarea id="postContent" placeholder="내용" required></textarea>
+      <input type="file" id="postImage" accept="image/*">
+      <input type="text" id="postTags" placeholder="태그 입력 (쉼표로 구분)">
+      <div class="form-buttons">
+        <button type="submit" class="btn btn-primary">작성</button>
+        <select id="sortOrder">
+          <option value="new">최신순</option>
+          <option value="old">과거순</option>
+        </select>
+      </div>
+    </form>
+
+    <div id="postsContainer"></div>
+    <div id="noResultsMessage" style="display:none; text-align:center; color:#94a3b8; margin-top:20px;">
+      🔍 검색 결과가 없습니다.
+    </div>
+      
+  </section>
+
+<!-- 수정 모달 (여기로 이동!!) -->
+<div id="editModal" class="modal">
+  <div class="modal-content">
+    <h3>게시글 수정</h3>
+    <input type="text" id="editTitle" placeholder="제목">
+    <textarea id="editContent" placeholder="내용"></textarea>
+    <div class="modal-actions">
+      <button id="saveEdit">저장</button>
+      <button id="cancelEdit">취소</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/board.js"></script>
+</body>
+</html>
+<div class="form-buttons" style="margin-top:10px;">
+  <button type="button" id="exportJsonBtn" class="btn">📥 posts.json 다운로드</button>
+</div>

@@ -1,0 +1,129 @@
+.login-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(2,6,23,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+  
+  .login-box {
+    background: #020617;
+    border-radius: 20px;
+    width: 320px;
+    padding: 30px 26px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    text-align: center;
+    animation: fadeIn .4s ease;
+  }
+  
+  .login-box h2 {
+    color: #fff;
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+  }
+  
+  .login-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #1e293b;
+    color: #fff;
+  }
+  
+  .login-box button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  
+  .login-box button:first-of-type {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+  }
+  
+  .login-box .user-btn {
+    background: #1e293b;
+    color: #fff;
+  }
+  
+  .login-box button:hover {
+    transform: scale(1.03);
+  }
+  
+  @keyframes fadeIn {
+    from {opacity:0; transform: scale(0.9);}
+    to {opacity:1; transform: scale(1);}
+  }
+  /* ===== 밝은 블루-그레이 테마 ===== */
+body {
+    background: #0f172a; /* 기존보다 훨씬 밝음 */
+    color: #f1f5f9;
+  }
+  
+  /* 카드 */
+  .post-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+  }
+  
+  .post-card h3 {
+    color: #f8fafc;
+  }
+  
+  .post-card p {
+    color: #e2e8f0;
+  }
+  
+  .post-date {
+    color: #94a3b8;
+  }
+  
+  /* 버튼 */
+  button,
+  .btn {
+    background: linear-gradient(135deg, #6366f1, #22d3ee);
+    color: white;
+    border: none;
+  }
+  
+  button:hover,
+  .btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+  }
+  
+  /* 입력창 */
+  input, textarea {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+  }
+  
+  input::placeholder,
+  textarea::placeholder {
+    color: #94a3b8;
+  }
+  
+  /* 로그인 */
+  .login-box {
+    background: #1e293b;
+  }
+  
+  .login-box input {
+    background: #0f172a;
+  }
+  
+  .user-btn {
+    background: #334155;
+  }
+  
